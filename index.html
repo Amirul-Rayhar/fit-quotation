@@ -734,7 +734,7 @@ table.qt .brk{font-size:9.5px;color:var(--p-muted)}
     jedMad: ["Airport Jeddah - Hotel Jeddah","Ziarah Jeddah","Hotel Jeddah - Airport Jeddah","Stesen Train Madinah - Hotel Madinah","Ziarah Madinah","Hotel Madinah - Airport Madinah"],
     makkah: ["Airport Jeddah - Hotel Makkah","Umrah Pertama","Ziarah Makkah + Jaranah","Tanaem, Hudaibiah","Hotel Makkah - Hotel Madinah","Hotel Makkah - Stesen Train Makkah","Stesen Train Madinah - Hotel Madinah","Ziarah Madinah","Hotel Madinah - Airport Madinah","Hotel Makkah - Airport Madinah"],
     madinahMed:["Airport Madinah - Hotel Madinah","Ziarah Madinah","Hotel Madinah - Hotel Makkah","Hotel Madinah - Stesen Train Madinah","Stesen Train Makkah - Hotel Makkah","Umrah Pertama","Ziarah Makkah + Jaranah","Tanaem, Hudaibiah","Hotel Makkah - Airport Madinah","Hotel Makkah - Hotel Madinah","Hotel Makkah - Stesen Train Makkah","Stesen Train Madinah - Hotel Madinah","Hotel Madinah - Airport Madinah"],
-    madinah:["Airport Madinah - Hotel Madinah","Ziarah Madinah","Hotel Madinah - Hotel Makkah","Hotel Madinah - Stesen Train Madinah","Stesen Train Makkah - Hotel Makkah","Umrah Pertama","Ziarah Makkah + Jaranah","Tanaem, Hudaibiah","Hotel Makkah - Airport Jeddah","Hotel Makkah - Airport Madinah"]
+    madinah:["Airport Madinah - Hotel Madinah","Ziarah Madinah","Hotel Madinah - Hotel Makkah","Hotel Madinah - Stesen Train Madinah","Stesen Train Makkah - Hotel Makkah","Umrah Pertama","Ziarah Makkah + Jaranah","Tanaem, Hudaibiah","Hotel Makkah - Hotel Jeddah","Hotel Jeddah - Airport Jeddah","Hotel Makkah - Airport Jeddah","Hotel Makkah - Airport Madinah"]
   };
   const TRANSPORTS = ["GMC","Sedan Car","Hiace","Coaster","Bas Khas","Bas (Bersama Group)","Train"];
   const BAS_GROUP = "Bas (Bersama Group)";
@@ -843,7 +843,7 @@ table.qt .brk{font-size:9.5px;color:var(--p-muted)}
   const trLabel = r => FIXED[r.name] ? fixedLabel(r) : (trTypeLabel(r) + (r.murshid && MURSHID.includes(r.name) ? " ("+MUR_TXT+")" : ""));
   const isTrain = n => n.includes("Stesen Train");
   function ensureRoute(name, pax){
-    if(!routeState[name]){ const t = suggestType(pax); routeState[name] = {on:!isTrain(name) && name!=="Hotel Makkah - Airport Madinah", type:t, qty:suggestQty(t,pax)}; }
+    if(!routeState[name]){ const t = suggestType(pax); routeState[name] = {on:!isTrain(name) && name!=="Hotel Makkah - Airport Madinah" && name!=="Hotel Makkah - Hotel Jeddah" && !(name==="Hotel Jeddah - Airport Jeddah" && $("order").value==="madinah"), type:t, qty:suggestQty(t,pax)}; }
     return routeState[name];
   }
 
